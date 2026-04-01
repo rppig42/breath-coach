@@ -275,6 +275,11 @@
 				</div>
 			</div>
 
+			<div class="session-actions">
+				<button class="primary" type="button" onclick={toggleSession}>{actionLabel}</button>
+				<button class="secondary" type="button" onclick={resetSession}>重置</button>
+			</div>
+
 			<div class="session-meta">
 				<div>
 					<span>当前方案</span>
@@ -288,16 +293,6 @@
 					<span>完成轮次</span>
 					<strong>{snapshot.completedCycles}</strong>
 				</div>
-			</div>
-
-			<div class="phase-status">
-				<span class={['phase-pill', snapshot.phase]}>{snapshot.isFinished ? '完成' : snapshot.phaseLabel}</span>
-				<span>跟随圆环节奏，保持自然呼吸。</span>
-			</div>
-
-			<div class="session-actions">
-				<button class="primary" type="button" onclick={toggleSession}>{actionLabel}</button>
-				<button class="secondary" type="button" onclick={resetSession}>重置</button>
 			</div>
 		</div>
 	</section>
@@ -558,45 +553,6 @@
 		gap: 0.75rem;
 	}
 
-	.phase-status {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem;
-		padding: 0.85rem 1rem;
-		border-radius: 1rem;
-		background: rgba(255, 255, 255, 0.04);
-		color: rgba(232, 241, 255, 0.78);
-	}
-
-	.phase-pill {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		padding: 0.4rem 0.8rem;
-		border-radius: 999px;
-		font-size: 0.8rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		background: rgba(255, 255, 255, 0.08);
-		color: #f6fbff;
-	}
-
-	.phase-pill.inhale {
-		background: rgba(115, 224, 221, 0.18);
-		color: #9ef3ef;
-	}
-
-	.phase-pill.hold {
-		background: rgba(248, 205, 107, 0.18);
-		color: #ffe39a;
-	}
-
-	.phase-pill.exhale {
-		background: rgba(157, 180, 255, 0.18);
-		color: #c6d4ff;
-	}
-
 	button,
 	select {
 		border: 0;
@@ -742,8 +698,7 @@
 
 		.session-meta,
 		.session-actions,
-		.settings-row,
-		.phase-status {
+		.settings-row {
 			grid-template-columns: 1fr;
 			flex-direction: column;
 			align-items: stretch;
